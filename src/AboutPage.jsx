@@ -1,24 +1,20 @@
 import { useEffect, useState } from 'react';
 import LogicStructure from './LogicStructure';
 import ProjectsPage from './ProjectsPage';
-import { projects } from './projects';
 
 const headline = ['ZERO SENTIMENT', '// ABSOLUTE LOGIC'];
 const skills = [
-  { title: 'Software Development', level: 85, items: [
-    ['Languages', 'Python, C#, C, Java, JavaScript, TypeScript'],
-    ['Algorithms', 'Data Structures, Logic Implementation via C#'],
-    ['Version Control', 'Git, GitHub (Branching & Collaboration)'],
+  { title: 'AI & Data', items: [
+    ['Gemini · 구조화 출력', 'Festival One Shot의 응답 형식 검증과 답변별 원문 근거'],
+    ['Python · 시계열 분석', '도서관 입장 기록 분석과 가스 센서 시계열 예측'],
   ] },
-  { title: 'AI & Data Intelligence', level: 78, items: [
-    ['Computer Vision', 'OpenCV · NumPy · RealSense D405 RGB-D 촬영 및 정합 확인'],
-    ['Generative AI', 'Gemini API · 구조화 출력 검증 · FastMCP'],
-    ['Database', 'Relational DB Design, SQL (DDL/DML) Queries'],
+  { title: 'Backend & Deployment', items: [
+    ['FastMCP · REST API', '업무일지 MCP 서버의 사용자별 인증 분리와 원격 등록 검증'],
+    ['SQL · MariaDB', '관계형 데이터 모델링과 정규화 실습'],
   ] },
-  { title: 'Web & Infrastructure', level: 72, items: [
-    ['Frontend', 'HTML5, CSS3, JavaScript (ES6+), React, Next.js, TypeScript'],
-    ['System', 'Linux Environment, Shell Commands, PuTTY, Vercel Deployment'],
-    ['Certification', 'Candidate for Linux Master 2nd Class'],
+  { title: 'Web & Interaction', items: [
+    ['React · CSS 3D', '이 포트폴리오의 터치·키보드 조작이 가능한 3D 큐브'],
+    ['Next.js · TypeScript', 'HaruFit 대화형 화면과 Vercel 배포'],
   ] },
 ];
 
@@ -28,14 +24,14 @@ function Hero({ animate }) {
 
   useEffect(() => {
     if (!animate || visible >= fullLength) return;
-    const timer = window.setTimeout(() => setVisible(visible + 1), 33);
+    const timer = window.setTimeout(() => setVisible(visible + 1), 24);
     return () => window.clearTimeout(timer);
   }, [animate, fullLength, visible]);
 
   return (
     <section id="about" className="hero" aria-labelledby="typed-headline">
       <div className="hero-content">
-        <span className="label hero-eyebrow mono">// IDENTITY_SYSTEM v1.0</span>
+        <p className="hero-identity"><strong>도형준</strong><span>AI 서비스 · 백엔드 개발</span></p>
         <h1 id="typed-headline" aria-label="Zero Sentiment, Absolute Logic">
           {visible >= fullLength || !animate ? (
             <>{headline[0]}<br />{headline[1]}<span className="caret" aria-hidden="true">_</span></>
@@ -52,14 +48,12 @@ function Hero({ animate }) {
             </>
           )}
         </h1>
-        <p className="subtitle">Turning ideas into practical services through logic, code, and continuous learning.</p>
-        <div className="hero-meta mono">
-          <span className="hero-stat"><b>6</b><i>LANGUAGES</i></span>
-          <span className="hero-stat"><b>{projects.length}</b><i>PROJECTS</i></span>
-          <span className="hero-stat"><b>1ST</b><i>YEAR</i></span>
+        <p className="subtitle">답변의 근거와 현장의 사용 흐름을 확인할 수 있는 서비스를 만듭니다.</p>
+        <div className="hero-actions">
+          <a className="portfolio-action primary-action" href="#work">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
+          <a className="portfolio-action" href="#contact">연락하기</a>
         </div>
       </div>
-      <a href="#approach" className="scroll-cue mono">SCROLL ↓</a>
     </section>
   );
 }
@@ -69,13 +63,14 @@ function Approach() {
     <section id="approach" className="approach" aria-label="My Approach">
       <div className="container split">
         <div className="left-side reveal">
-          <span className="label mono">↓ MY APPROACH</span>
+          <h2 className="label mono">MY APPROACH</h2>
           <LogicStructure />
         </div>
         <div className="right-side reveal">
-          <span className="label mono">WHAT I DO</span>
-          <p className="description">도서관 사서에게 방문 안내 서비스를 제안하고, 팀과 함께 현장에서 사용법을 시연했습니다. 소프트웨어를 쓸 사람이 어떤 결정을 내려야 하는지부터 살피며 개발합니다.</p>
-          <p className="description">축제 안내문을 읽는 AI 웹 앱에서는 답변의 근거를 확인할 수 있게 했고, 업무일지 MCP 서버에서는 여러 사용자의 초안이 섞이지 않도록 설계했습니다. AI 서비스와 백엔드 개발을 중심으로 경험을 쌓고 있습니다.</p>
+          <span className="label mono">HOW I WORK</span>
+          <h3 className="approach-title">어디서 막히는지부터 봅니다.</h3>
+          <p className="description">도서관 방문 안내를 만들 때 사서와 안내 방식을 협의했습니다. 방문 전에 비교할 수 있도록 날짜와 시간대별 입장 패턴을 보여주고, 현장에서 함께 사용 흐름을 확인했습니다.</p>
+          <p className="description">AI 서비스에서도 사용자가 판단을 이어갈 수 있게 설계합니다. 축제 안내 앱은 답변에 원문을 붙이고, 업무일지 서버는 초안을 검토하고 승인한 뒤에 등록합니다.</p>
         </div>
       </div>
     </section>
@@ -89,15 +84,11 @@ function Skills() {
         <h2 id="skills-title" className="section-title reveal">TECHNICAL INVENTORY</h2>
         <hr className="divider" />
         <div className="skills-dashboard-grid">
-          {skills.map(({ title, level, items }, index) => (
+          {skills.map(({ title, items }, index) => (
             <article className="skill-col reveal" key={title}>
               <div className="skill-header">
                 <span className="num mono">0{index + 1}.</span>
                 <h3>{title}</h3>
-                <div className="skill-meter" aria-label={'자기평가 ' + level + '%'}>
-                  <div className="skill-status-bar"><div className="fill" style={{ '--skill-level': level + '%' }} /></div>
-                  <span className="skill-pct mono">{level}%</span>
-                </div>
               </div>
               <div className="skill-body">
                 {items.map(([label, value]) => (
@@ -122,11 +113,10 @@ export function Contact() {
         <hr className="divider" />
         <div className="contact-card reveal">
           <div className="card-info">
-            <span className="card-label mono">// DEVELOPER</span>
             <h3 className="card-name">DO HYEONG JUN</h3>
             <div className="card-links mono">
               {email && <p><strong>EMAIL</strong> <a href={'mailto:' + email}>{email}</a></p>}
-              <p><strong>BASE</strong> Korea Polytechnics</p>
+              <p>한국폴리텍대학 인공지능소프트웨어과</p>
             </div>
           </div>
           <div className="card-action">
@@ -145,9 +135,9 @@ export default function AboutPage({ animate }) {
   return (
     <>
       <Hero animate={animate} />
+      <ProjectsPage featured />
       <Approach />
       <Skills />
-      <ProjectsPage embedded />
       <Contact />
     </>
   );

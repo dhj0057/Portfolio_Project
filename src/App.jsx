@@ -9,14 +9,7 @@ const navigation = [
   { id: 'contact', hash: '#/contact', label: 'Contact' },
 ];
 
-const sectionIds = ['about', 'approach', 'skills', 'projects', 'contact'];
-const bootLines = [
-  '> INITIALIZING IDENTITY SYSTEM ...',
-  '> MOUNT /dev/logic ............. [ OK ]',
-  '> LOAD modules: dhj.core ....... [ OK ]',
-  '> AUTH: DO HYEONG JUN .......... [ OK ]',
-  '> SYSTEM ONLINE_',
-];
+const sectionIds = ['about', 'work', 'approach', 'skills', 'projects', 'contact'];
 
 function readRoute() {
   const id = window.location.hash.replace(/^#\/?/, '');
@@ -47,15 +40,20 @@ function Header({ active, scrolled, light, toggleTheme }) {
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
 
+  function navigate(hash) {
+    setMenuOpen(false);
+    if (hash === '#/' && readRoute() === 'about') window.scrollTo({ top: 0 });
+  }
+
   return (
     <header className={scrolled ? 'scrolled' : undefined}>
-      <a href="#/" className="logo" onClick={() => setMenuOpen(false)}>DO_HYEONG_JUN</a>
+      <a href="#/" className="logo" onClick={() => navigate('#/')}>DO_HYEONG_JUN</a>
       <nav id="primary-nav" aria-label="주 메뉴" className={menuOpen ? 'open' : undefined}>
         <ul>
           {navigation.map(({ id, hash, label }) => (
             <li key={id}>
               <a href={hash} className={id === active ? 'nav-link active' : 'nav-link'}
-                aria-current={id === active ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
+                aria-current={id === active ? 'location' : undefined} onClick={() => navigate(hash)}>{label}</a>
             </li>
           ))}
         </ul>
@@ -70,26 +68,6 @@ function Header({ active, scrolled, light, toggleTheme }) {
         </button>
       </div>
     </header>
-  );
-}
-
-function Boot() {
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setDone(true), 820);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return (
-    <div id="boot" className={done ? 'done' : undefined} aria-hidden="true">
-      <div className="boot-inner mono">
-        {bootLines.map((line, index) => (
-          <span className={'boot-line mono' + (index === bootLines.length - 1 ? ' boot-final' : '')}
-            style={{ animationDelay: index * 128 + 'ms' }} key={line}>{line}</span>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -121,8 +99,9 @@ function useScrollState(projectsPage) {
       frame = undefined;
       const height = document.documentElement.scrollHeight - window.innerHeight;
       const percent = height > 0 ? Math.round(Math.min(Math.max(window.scrollY / height, 0), 1) * 100) : 0;
-      const section = sections.findLast((item) => item.getBoundingClientRect().top <= window.innerHeight * 0.35)?.id
-        ?? sections[0].id;
+      const currentSection = sections.findLast((item) => item.getBoundingClientRect().top <= window.innerHeight * 0.35);
+      const atBottom = height > 0 && height - window.scrollY <= 2;
+      const section = (atBottom ? sections.at(-1) : currentSection ?? sections[0]).id;
       const scrolled = window.scrollY > 40;
       const backToTop = window.scrollY > 500;
       setScroll((current) => current.percent === percent && current.scrolled === scrolled
@@ -182,7 +161,7 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
-    document.title = (projectsPage ? 'Selected Projects' : 'DO HYEONG JUN') + ' | 0/1 LOGIC';
+    document.title = (projectsPage ? '프로젝트 · 도형준' : '도형준 · AI 서비스와 백엔드 개발') + ' | 0/1 LOGIC';
     if (projectsPage || route === 'about') window.scrollTo({ top: 0, behavior: 'instant' });
     else document.getElementById(route)?.scrollIntoView({ behavior: 'instant' });
   }, [projectsPage, route]);
@@ -198,9 +177,8 @@ export default function App() {
 
   return (
     <>
-      {intro && <Boot />}
       <div id="scroll-progress" aria-hidden="true" style={{ width: scroll.percent + '%' }} />
-      <Header active={scroll.section === 'approach' ? 'about' : scroll.section} scrolled={scroll.scrolled}
+      <Header active={{ approach: 'about', work: 'projects' }[scroll.section] ?? scroll.section} scrolled={scroll.scrolled}
         light={light} toggleTheme={() => setLight((current) => !current)} />
       <main>{projectsPage ? <ProjectsPage /> : <AboutPage animate={intro && route === 'about'} />}</main>
       <Hud percent={scroll.percent} section={scroll.section} />
