@@ -102,7 +102,7 @@ function Hud({ percent, section }) {
   }, []);
 
   return (
-    <aside id="hud" className="mono visible" aria-hidden="true">
+    <aside id="hud" className="mono visible" data-section={section} aria-hidden="true">
       <span className="hud-row"><i className="mono">STATUS</i><b className="hud-online mono">● ONLINE</b></span>
       <span className="hud-row"><i className="mono">TIME</i><b className="mono">{time.toLocaleTimeString('en-GB')}</b></span>
       <span className="hud-row"><i className="mono">SCROLL</i><b className="mono">{String(percent).padStart(3, '0')}%</b></span>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
+import LogicStructure from './LogicStructure';
 import ProjectsPage from './ProjectsPage';
 import { projects } from './projects';
 
-const faces = ['front', 'back', 'left', 'right', 'top', 'bottom'];
 const headline = ['ZERO SENTIMENT', '// ABSOLUTE LOGIC'];
 const skills = [
   { title: 'Software Development', level: 85, items: [
@@ -70,14 +70,7 @@ function Approach() {
       <div className="container split">
         <div className="left-side reveal">
           <span className="label mono">↓ MY APPROACH</span>
-          <div className="logic-cube-model" aria-hidden="true">
-            {['inner', 'outer'].map((layer) => (
-              <div className={'cube ' + layer + '-cube'} key={layer}>
-                {faces.map((face) => <div className={'face ' + face} key={face} />)}
-              </div>
-            ))}
-            {faces.map((face, index) => <div className={'node node-' + (index + 1)} key={face} />)}
-          </div>
+          <LogicStructure />
         </div>
         <div className="right-side reveal">
           <span className="label mono">WHAT I DO</span>
